@@ -1,68 +1,66 @@
-# Fintech Transaction Analysis
+# Fintech Transaction & Customer Segmentation Analysis
 
-A Python and Jupyter Notebook project exploring transaction outcomes, revenue trends, payment-method contribution, and customer-level activity in a sample fintech dataset.
+![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?style=flat-square&logo=python&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-EDA-150458?style=flat-square&logo=pandas&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?style=flat-square&logo=jupyter&logoColor=white)
+![Status](https://img.shields.io/badge/Status-Exploratory_Sample_Notebook-blue?style=flat-square)
 
-## Overview
+An exploratory Python and Jupyter Notebook analysis demonstrating transaction KPI computation, month-over-month revenue growth, payment-method share breakdown, and quantile-based customer segmentation on a sample fintech transaction dataset.
 
-The notebook follows a simple transaction-analysis workflow:
+---
 
-1. Load transaction records and parse transaction dates.
-2. Separate successful transactions from failed transactions.
-3. Calculate transaction KPIs.
-4. Examine monthly revenue and month-over-month change.
-5. Compare value by payment type and customer.
-6. Group customers into revenue-based segments.
+## Project Status & Data Note
 
-## Repository Contents
+- **Status:** Completed introductory exploratory data analysis (EDA) notebook.
+- **Dataset Scope:** Uses a small included sample CSV (`transaction.csv`, 10 records from January–March 2024: 8 `Success`, 2 `Failed`) to demonstrate the analytical workflow. Results are illustrative only and do not represent live payment gateway or production financial data.
+
+---
+
+## Overview & Analytical Workflow
+
+```mermaid
+flowchart LR
+    CSV[(transaction.csv)] --> Clean[Parse Dates & Filter status == 'Success']
+    Clean --> KPI[Core KPIs: Total Revenue, Count, Avg Value]
+    Clean --> MoM[Monthly Revenue & MoM Growth %]
+    Clean --> Mix[Payment Method Share: UPI / Card / NetBanking]
+    Clean --> Seg[Quantile Customer Segmentation via pd.qcut]
+```
+
+### Metrics & Visualizations (`fintechanalysis.ipynb`)
+- **Sample KPIs (Successful Transactions Only):** 8 successful transactions, total value `11,800`, average value `1,475`.
+- **Monthly Revenue & Growth:** Line plot of monthly successful revenue and bar chart of month-over-month percentage change.
+- **Payment Channel Mix:** Donut chart comparing revenue share across `UPI`, `Card`, and `NetBanking`.
+- **Customer Concentration & Segmentation:** Top-5 customers bar chart and 3-tier quantile segmentation (`Low Value`, `Medium Value`, `High Value` using `pandas.qcut`).
+
+---
+
+## Repository Structure
 
 | File | Description |
-| --- | --- |
-| `transaction.csv` | Sample transaction dataset |
-| `fintechanalysis.ipynb` | Data preparation, KPI calculations, analysis, and visualizations |
+| :--- | :--- |
+| `transaction.csv` | Sample transaction records (`transaction_id`, `customer_id`, `transaction_date`, `amount`, `transaction_type`, `status`) |
+| `fintechanalysis.ipynb` | Data preparation, KPI calculations, segmentation logic, and Matplotlib charts |
 
-## Dataset
+---
 
-The included CSV contains 10 sample transaction records across January to March 2024: 8 marked `Success` and 2 marked `Failed`.
+## Technology Stack
 
-| Column | Description |
-| --- | --- |
-| `transaction_id` | Transaction identifier |
-| `customer_id` | Customer identifier |
-| `transaction_date` | Transaction date |
-| `amount` | Transaction amount |
-| `transaction_type` | Payment type, such as UPI, Card, or NetBanking |
-| `status` | Transaction outcome |
+- **Language:** Python 3.9+
+- **Libraries:** `pandas`, `matplotlib`
+- **Environment:** Jupyter Notebook
 
-## Analysis
+---
 
-The notebook filters successful transactions for the revenue-oriented calculations.
-
-| Metric | Value in the included sample |
-| --- | ---: |
-| Successful transactions | 8 |
-| Successful transaction value | 11,800 |
-| Average successful transaction value | 1,475 |
-
-It also includes:
-
-- Monthly successful transaction value and month-over-month growth.
-- Revenue contribution by transaction type.
-- Top customers by successful transaction value.
-- Low-, medium-, and high-value customer groups using quantile-based segmentation.
-
-## Run Locally
-
-Requires Python 3.9 or later.
+## Setup Instructions
 
 ```bash
 git clone https://github.com/UmerTukdi/fintech-business-insights.git
 cd fintech-business-insights
-
 python -m venv .venv
 ```
 
 Activate the environment:
-
 ```bash
 # Windows
 .venv\Scripts\activate
@@ -72,14 +70,9 @@ source .venv/bin/activate
 ```
 
 Install dependencies and launch Jupyter:
-
 ```bash
 pip install pandas matplotlib notebook
 jupyter notebook
 ```
 
-Open `fintechanalysis.ipynb` and run the notebook cells in order. Keep `transaction.csv` in the repository root.
-
-## Scope and Data Note
-
-This repository contains a small sample dataset for demonstrating analysis techniques. It is not connected to a live payment gateway or production financial data, and the sample results are not statistically representative of a fintech business.
+Open `fintechanalysis.ipynb` and run all cells sequentially with `transaction.csv` in the repository root.
